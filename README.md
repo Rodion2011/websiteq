@@ -1,1 +1,5 @@
-# websiteq
+# website
+#technology
+python 
+HTML
+css
