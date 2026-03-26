@@ -1,0 +1,76 @@
+body {
+    font-family: 'Sans';
+    background-color: #111111;
+    color: #eee;
+    line-height: 1,6;
+}
+
+.blog{
+    margin: auto;
+    max-width: 800px;
+}
+
+h1 {
+    font-family: 'Sans';
+    font-size: 50px;
+    font-weight: 300;
+    color: #AAAAAA;
+    text-align: center;
+}
+
+.card {
+    padding: 20px;
+    margin-bottom: 30px;
+    background-color: #222222;
+    text.align: center;
+}
+
+a{
+    font-family: 'Sans';
+    text-decoration: none;
+    color: #AAAAAA;
+    text-align: center;
+}
+
+.post{
+max-with: 800px;
+margin: auto:}
+
+form {
+font-family: 'Sans';
+background-color: #22222;
+padding: 30px;
+border-radius: 10px;
+box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+margin: auto;
+max-with: 500px;
+}
+
+input, textarea{
+background-color: #222222;
+color: #DDDDDD;
+width: 100%;
+padding: 10px;
+border: 1px solid #ddd;
+border-radius: 5px;
+margin-bottom: 10px;
+box-sizing: border-box;}
+
+button{
+    font-family: 'Sans';
+background-color: #555555;
+color: #777777
+padding; 10px 20px;
+border: none;
+border-radius: 10px;
+cursor: pointer;
+}
+
+p{
+color: #666666;
+    text-align: center;
+}
+h2{
+    text-align: center;
+        color: #AAAAAA;
+}

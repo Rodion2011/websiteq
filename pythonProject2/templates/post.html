@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ post.title }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="post">
+    <h1>{{ post.title }}</h1>
+    <p>{{ post.content }}</p>
+
+    <a href="/">return</a>
+
+    {% if current_user.is_authenticated and current_user.id == post.author_id %}
+    <form method="POST" action="{{ url_for('delete_post', post_id=post.id) }}">
+        <button type="submit">DELETE POST</button>
+    </form>
+    {% endif %}
+</div>
+
+<hr>
+
+<div class="comments">
+    <h2>Comments</h2>
+
+    {% if comments %}
+        {% for c in comments %}
+            <div class="comment">
+                <strong>{{ c['username'] }}</strong><br>
+                <small>{{ c['created'] }}</small><br>
+                <p>{{ c['content'] }}</p>
+
+                {% if current_user.is_authenticated and current_user.id == c['user_id'] %}
+                    <form method="POST" action="{{ url_for('delete_comment', comment_id=c['id']) }}">
+                        <button type="submit">Delete comment</button>
+                    </form>
+                {% endif %}
+            </div>
+            <hr>
+        {% endfor %}
+    {% else %}
+        <p>No comments, be the first!</p>
+    {% endif %}
+</div>
+
+<h2>Add comment</h2>
+
+{% if current_user.is_authenticated %}
+<form method="POST" action="{{ url_for('add_comment', post_id=post.id) }}">
+    <label>Content:</label>
+    <textarea name="content" required></textarea>
+
+    <button type="submit">ADD</button>
+</form>
+{% else %}
+<p>You must be logged in to comment.</p>
+{% endif %}
+
+</body>
+</html>
